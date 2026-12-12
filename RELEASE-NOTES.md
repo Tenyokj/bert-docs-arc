@@ -1,5 +1,16 @@
 # BERT Documentation - V4 Arc Testnet Reference
 
+## Content Currency Correction - 12 December 2026
+
+Console references now match the published 0.2.0-beta.0 release and its three
+sources / 37 collections. The Core reference snapshot advances to `bea29a6`,
+including the current architecture and publication boundaries. Whitepaper 1.5.1
+corrects the introductory scope, three-layer diagram and deployment appendix;
+no contract, economics, acceptance or mainnet policy changes are introduced.
+Verification: 15 documentation tests and the 201-route browser smoke pass.
+
+## Initial V4 Reference Publication - 12 December 2026
+
 12 December 2026: 201 routes, including ten V4 task guides, 91 contract source
 references and 31 pinned Core guides at `14e91be`. V4 covers Organizer/Jury/
 Community selection, full Membership snapshots, immutable milestones, evidence,
@@ -83,11 +94,3 @@ Public site: https://bertdao-docs.vercel.app
 
 The GitHub release identifies source; Vercel deployment status is verified
 separately. See `DOCS-REDESIGN.md` for the implementation/acceptance record.
-# Content currency correction - 12 December 2026
-
-Console references now match the published 0.2.0-beta.0 release and its three
-sources / 37 collections. The Core reference snapshot advances to `bea29a6`,
-including the current architecture and publication boundaries. Whitepaper 1.5.1
-corrects the introductory scope, three-layer diagram and deployment appendix;
-no contract, economics, acceptance or mainnet policy changes are introduced.
-
