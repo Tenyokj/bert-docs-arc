@@ -10,7 +10,10 @@ Whitepaper.
 
 ## Scope and status
 
-Document revision **1.5.0 (12 December 2026)** adds deployed V4 Sponsored Requests,
+Document revision **1.5.1 (12 December 2026)** corrects the introductory scope,
+three-layer architecture diagram and deployment-appendix labels. It preserves
+the V4 functionality and acceptance scope introduced in **1.5.0**:
+deployed V4 Sponsored Requests,
 Organizer/Jury/Community policies, full historical membership, milestone delivery,
 3% accepted-gross fees, immutable-order trust limits and explicit public-versus-fork
 acceptance. The main client is published on Arc Testnet; public Jury/Community
@@ -76,5 +79,5 @@ The source uses A4 print styling. Review the generated PDF before publishing.
 
 The installed V2.4 implementation changes executable
 FundingPool behavior and therefore is not merely a NatSpec correction. Layer
-versions, individual contract versions and this paper's 1.4.1 revision are
+versions, individual contract versions and this paper's document revision are
 separate scopes; a document revision is not a deployed contract release.
