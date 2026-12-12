@@ -1,11 +1,14 @@
 import {readdirSync, mkdirSync, writeFileSync} from "node:fs";
 import {execFileSync} from "node:child_process";
 import path from "node:path";
+import {v4SourceGuides} from "../assets/content/v4-sources.js";
 
-const root = process.env.BERT_CORE_PATH || path.resolve(import.meta.dirname, "../../../bert-core");
+const root = process.env.BERT_CORE_PATH || path.resolve(import.meta.dirname, "../../bert-core");
 const revision = execFileSync("git", ["rev-parse", "HEAD"], {cwd:root,encoding:"utf8"}).trim();
 // A pinned revision must describe committed source, never unpublished local edits.
 execFileSync("git", ["diff", "--exit-code", revision, "--", "contracts", "docs"], {cwd:root,stdio:"pipe"});
+const dirty = execFileSync("git", ["status", "--porcelain", "--untracked-files=all", "--", "contracts", "docs"], {cwd:root,encoding:"utf8"}).trim();
+if (dirty) throw new Error("Core contracts/docs must be committed before source sync (including untracked files).");
 const committed = (file) => execFileSync("git", ["show", `${revision}:${file}`], {cwd:root,encoding:"utf8",maxBuffer:10*1024*1024});
 const walk = (dir) => readdirSync(dir,{withFileTypes:true}).flatMap((entry)=>entry.isDirectory()?walk(path.join(dir,entry.name)):[path.join(dir,entry.name)]);
 const files = walk(path.join(root,"contracts/BERT")).filter((file)=>file.endsWith(".sol"));
@@ -23,7 +26,7 @@ const contracts = files.map((file)=>{
   return {name:path.basename(file,".sol"),path:relative,title,notice,functions,declarations,source};
 });
 const guideFiles=["CURRENT-RELEASE.md","ARCHITECTURE.md","AUTHORITY-MAP.md","ROLES.md","REPUTATION-AND-PROGRESSION.md","INVARIANTS.md","CONFIG.md","UPGRADES.md","TREASURY.md","TESTING.md","SECURITY.md","KNOWN-LIMITATIONS.md","DEPENDENCY-SECURITY.md","V2.4-PROTOCOL-REVENUE.md","V2.4-HISTORICAL-ACCOUNTING.md","V2.3-BACKER-MILESTONES-SPEC.md"];
-const guides=guideFiles.map((file)=>({file,title:file.replace(/\.md$/,"").replaceAll("-"," "),markdown:committed(`docs/${file}`)}));
+const guides=[...guideFiles,...v4SourceGuides.map(({file})=>file)].map((file)=>({file,title:file.replace(/\.md$/,"").replaceAll("-"," "),markdown:committed(`docs/${file}`)}));
 const output=path.resolve(import.meta.dirname,"../assets/reference");mkdirSync(output,{recursive:true});
-writeFileSync(path.join(output,"core-snapshot.json"),JSON.stringify({revision,capturedOn:"2026-11-27",contracts,guides}));
+writeFileSync(path.join(output,"core-snapshot.json"),JSON.stringify({revision,capturedOn:"2026-12-12",contracts,guides}));
 console.log(`Pinned ${contracts.length} source files and ${guides.length} source guides at ${revision}.`);

@@ -57,7 +57,7 @@ function getDocFromHash() {
 function sectionIcon(section) {
   return icon({
     "Getting started": "book", "Using the app": "rocket", "V2 global funding": "wallet",
-    "V3 Communities": "users", "Developers": "code", "Contract reference": "layers",
+    "V3 Communities": "users", "V4 sponsored work": "wallet", "Developers": "code", "Contract reference": "layers",
     "Security & operations": "shield", "Versions & direction": "history", "Source guides": "file",
   }[section]);
 }

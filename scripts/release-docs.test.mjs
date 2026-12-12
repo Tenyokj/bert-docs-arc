@@ -34,7 +34,10 @@ test("approved testnet fee/recipient terms and recovery limits remain distinct f
   assert(text.includes("readyToBroadcast: false"));
 });
 test("one whitepaper distinguishes installed contracts, activated policy and pending public pilot", () => {
-  assert(paper.includes("Revision 1.4.2"));
+  assert(paper.includes("Revision 1.5.0"));
+  for (const id of ["v4", "v4-community", "v4-release"]) assert(paper.includes(`id="${id}"`));
+  assert(paper.includes("127 successful transactions and 39 checks"));
+  assert(paper.includes("not public Jury/Community receipts"));
   assert(paper.includes("27 November 2026, 10:03:38 UTC"));
   assert(paper.includes("74359134"));
   assert(paper.includes("FundingPool 2.0.0 is installed"));

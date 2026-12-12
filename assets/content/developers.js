@@ -8,6 +8,7 @@ export const developerDocs = [
     content: `
       <p class="eyebrow">Build with BERT / Quickstart</p><h1>Integrate the contracts.<br /><span>Trust the receipt.</span></h1>
       <p class="lead">BERT is an EVM protocol. An integration reads canonical state directly from deployed contracts, prepares writes locally, asks the connected wallet to sign, and treats the confirmed transaction receipt as the result. The dApp and subgraphs are useful reference implementations; neither replaces contract state.</p>
+      <p>For sponsored requests, follow <a href="#v4-developers">V4 integration checks</a> and <a href="#v4-contracts">the dedicated manifest and Graph</a>. The V2/V3 examples below do not configure the V4 trust roots or authorize Community-associated spending.</p>
       <div class="callout warning"><strong>Current network.</strong> The public deployment is Arc Testnet, chain ID <code>5042002</code>. It is an active development environment: use only test assets, pin the expected chain before every write, and do not hardcode an address copied from an old deployment.</div>
       <h2>1. Install and configure a client</h2>
       <p>BERT's reference frontend uses <code>viem</code> and <code>wagmi</code>. Any EIP-1193-compatible wallet client works. Keep protocol addresses in versioned deployment configuration, not in UI components or source literals.</p>
@@ -18,7 +19,7 @@ import { createPublicClient, http, parseUnits } from "viem";
 export const arcTestnet = {
   id: 5042002,
   name: "Arc Testnet",
-  nativeCurrency: { name: "USDC", symbol: "USDC", decimals: 6 },
+  nativeCurrency: { name: "USDC", symbol: "USDC", decimals: 18 },
   rpcUrls: { default: { http: [process.env.ARC_RPC_URL!] } },
 } as const;
 
@@ -27,7 +28,7 @@ const publicClient = createPublicClient({
   transport: http(process.env.ARC_RPC_URL),
 });
 
-const amount = parseUnits("10", 6); // Arc USDC uses six decimals</code></pre>
+const amount = parseUnits("10", 6); // ERC-20 settlement, not native gas units</code></pre>
       <p>Do not assume the native gas asset, a USDC-compatible ERC-20, and application display formatting are interchangeable. Values sent to BERT contracts are token-native integers; format only at the presentation boundary.</p>
       <h2>2. Obtain the authoritative integration inputs</h2>
       <table><thead><tr><th>Input</th><th>Where to obtain it</th><th>How to use it</th></tr></thead><tbody><tr><td>Chain ID and RPC</td><td>Current deployment profile</td><td>Reject writes on any other chain.</td></tr><tr><td>Proxy / Factory address</td><td>Versioned deployment manifest</td><td>Use the proxy address for V2 contracts and the active V3 Factory address for Community discovery.</td></tr><tr><td>ABI</td><td>Published contract artifact or interface</td><td>Pin it to the deployed implementation and verify its source before a production integration.</td></tr><tr><td>USDC address and decimals</td><td>FundingPool / Treasury read plus deployment profile</td><td>Use it for allowance, balance and unit conversion.</td></tr><tr><td>Event start block</td><td>Deployment manifest</td><td>Bound log scans and subgraph sources to the relevant deployment block.</td></tr></tbody></table>

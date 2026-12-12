@@ -10,20 +10,26 @@ Whitepaper.
 
 ## Scope and status
 
-Document revision **1.4.2 (27 November 2026)** records the installed V2.4 contracts,
+Document revision **1.5.0 (12 December 2026)** adds deployed V4 Sponsored Requests,
+Organizer/Jury/Community policies, full historical membership, milestone delivery,
+3% accepted-gross fees, immutable-order trust limits and explicit public-versus-fork
+acceptance. The main client is published on Arc Testnet; public Jury/Community
+pilots were not performed. This is not an audit or mainnet approval.
+
+Previous revision **1.4.2 (27 November 2026)** records the installed V2.4 contracts,
 verified V2 Graph/client rollout and activated 2000-bps eligible-fee policy.
 Activation is confirmed at block74359134, 2026-11-27 10:03:38 UTC; the public
 revenue pilot and independent audit remain outstanding. V3.2.1 contracts are
 unchanged. The sole payee has 100% of Treasury receipts, not pool custody.
 Revision 1.4.0 described the earlier source candidate; it is not current live status.
-This revision is local until the docs changes are reviewed and published.
+Publication follows the reviewed documentation PR and its deployment.
 
 Previous revision **1.3.2 (25 October 2026)** included deployed V3.2.1 infrastructure,
 graph v3.2.1 and Manager 2.0.1's correction-deadline fix. The HTML source and PDF
 are updated together. The [receipt-backed release record](https://github.com/Tenyokj/bert-core-arc/blob/arc-usdc-migration/docs/V3.2.1-ARC-TESTNET-RELEASE.md)
 remains the operational authority for addresses and immutable-instance boundaries.
 
-The paper documents V2.4 treasury rollout with retained V2.3 grant rules and the modular BERT V3.2.1
+The paper documents V4 alongside the V2.4 treasury rollout with retained V2.3 grant rules and the modular BERT V3.2.1
 Community Layer deployed on Arc Testnet with internal automated tests. Broader
 manual E2E testing and independent security review remain outstanding. V2.3 uses refundable,
 idea-specific pledges and winning-backer-governed 20/40/40 milestones; V3.2
@@ -47,7 +53,7 @@ non-extendable reopening and permissionless expiry of abandoned cooldowns.
 Existing immutable Managers are not upgraded; no new public pilot or independent
 audit is claimed. V2 remains unchanged.
 
-V2 and V3 remain separate parts of **one** whitepaper, not two independently
+V2, V3 and V4 remain separate parts of **one** whitepaper, not independently
 versioned papers. Legacy V2 round policy, exact V3 review thresholds, Demo PoP
 limitations and outstanding manual E2E/independent audit remain explicit.
 

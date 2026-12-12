@@ -13,7 +13,7 @@
 
 ## Handbook And Documentation Site
 
-The handbook combines task-oriented user guides, V2/V3 integration guides and
+The handbook combines task-oriented user guides, V2/V3/V4 integration guides and
 version-pinned Solidity references. The site provides light/dark themes,
 collapsible navigation, full-text search and copyable code examples. See
 [DOCS-REDESIGN.md](./DOCS-REDESIGN.md) for scope and verification, and
@@ -23,7 +23,7 @@ This is independent of contract versions and does not upgrade onchain state.
 ```sh
 node scripts/preview.mjs
 # Open http://127.0.0.1:3200
-node --test scripts/release-docs.test.mjs scripts/handbook.test.mjs
+node --test scripts/*.test.mjs
 node scripts/browser-smoke.mjs
 ```
 
@@ -36,23 +36,58 @@ The generator rejects uncommitted changes in Core contracts/docs.
 ## Protocol scope
 
 Standalone developer documentation portal for the **BERT** protocol. It
-documents BERT V2.3 conditional-pledge and V3.2 Community Layer integration (including retained V3.1 history), events, indexers, deployment
+documents BERT V2.4 funding (retaining V2.3 grant rules), V3.2.1 Communities
+(including earlier history), V4 sponsored requests, events, indexers, deployment
 operations and the current Arc Testnet boundary without presenting testnet
 behavior as a mainnet guarantee.
 
-The current BERT V2.3 reference documents target-backed proposals, immutable
+The retained BERT V2.3 grant reference documents target-backed proposals, immutable
 milestone plans, 14-day pledge rounds, viable-winner selection, pull-based
 refunds, progressive fees and backer-governed 20/40/40 escrow releases. It is
 intentionally separate from V3 Community Treasury accounting and governance
 rules.
 
-Current rollout reference: the separate **V2.4 / Arc Testnet rollout** section
+V2.4 reference: the retained **V2.4 / Arc Testnet rollout** guides
 documents transparent accounting, earned-fee revenue, fixed Treasury payees,
 indexer semantics and release gates. FundingPool 2.0.0 and immutable Treasury
 1.0.0 are deployed; V3.2.1 contracts are unchanged. The 2000-bps eligible-fee policy
 is active since November 27, 2026, 10:03:38 UTC (block 74359134).
 The public revenue pilot remains pending. Documentation publication and contract
 deployment are separate; neither establishes completion of that pilot.
+
+## V4 Arc Testnet Status (12 December 2026)
+
+V4 sponsored work adds prefunded briefs, immutable 1-8-stage offers and isolated
+delivery escrows with Organizer, Jury or snapshot Community decisions. The new
+`V4 sponsored work` section covers user flows, readable documents, credits,
+refunds/timeouts, membership/conflicts/Admin consent, contracts, indexing and
+contributor integration. Prior V2/V3 guides and bookmarks remain available.
+
+Infrastructure and the dedicated V4 Graph are deployed. Frontend PR63 is merged
+at `5cb4f63796c1010e3dee3c3e18ec69be03ff360b`; production
+`dpl_6HUgcxCW2JFVu9fEdP6y1aARobhu` is Ready at
+[bertdao.vercel.app](https://bertdao.vercel.app/v4). The owner explicitly approved
+main-site V4 signing on 12 December **only on Arc Testnet 5042002**, retaining
+runtime/provenance, Factory and owner checks. Mainnet is unsupported.
+
+The public Organizer pilot settled **1 test USDC = 0.776 executor + 0.024 Treasury
++ 0.20 refund**, with zero residual Request/Escrow/Router custody and credits at
+the recorded block. Jury/Community acceptance is **local native Arc fork only**:
+127 successful transactions, 39 checks, including corrections and no-quorum full
+refunds. Public Jury/Community pilots were not performed; no further manual
+pilots are required. These are not audit or mainnet-readiness claims.
+
+V4 withholds **3% of accepted gross**, all earned commission to the existing
+Treasury. This is distinct from V2.4's **20% share of eligible earned fees**.
+V4 orders have no arbitration, global pause or emergency sweep. Community
+association does not authorize spending CommunityTreasury or membership funds.
+
+Core evidence is merged; the source snapshot pins
+`14e91bed3108de8c66aed19fc702d0b8a8950657` (12 December). See Core
+[`V4-ARC-TESTNET-RELEASE.md`](https://github.com/Tenyokj/bert-core-arc/blob/14e91bed3108de8c66aed19fc702d0b8a8950657/docs/V4-ARC-TESTNET-RELEASE.md)
+and [`deployments/arc-testnet-v4.json`](https://github.com/Tenyokj/bert-core-arc/blob/14e91bed3108de8c66aed19fc702d0b8a8950657/deployments/arc-testnet-v4.json).
+Docs deployment and the [V4 GitHub release](https://github.com/Tenyokj/bert-core-arc/releases/tag/v4.0.0)
+are separate publication artifacts; preparing this tree does not publish them.
 
 This folder is intentionally isolated from the main frontend so it can be:
 - deployed as a separate static site
@@ -79,15 +114,15 @@ launch criteria will be documented only after they are finalized.
 
 The technical BERTDAO Protocol Whitepaper is available in the
 [`whitepaper/`](./whitepaper/) directory as an editable HTML source and a
-distribution PDF. It covers the implemented V2 Global Funding Layer, V3
-Community Layer, current Arc Testnet boundary, security assumptions, public
+distribution PDF, revision **1.5.0**. It covers V2 Global Funding, V3 Communities,
+V4 sponsored work, the Arc Testnet boundary, security assumptions, public
 deployment registry, and mainnet readiness conditions.
 
 ## Repository map
 
 | Resource | Purpose |
 | --- | --- |
-| [BERT dApp](https://bertdao.vercel.app) | Reference interface for V2, V3 Communities and Arc Testnet Demo PoP. |
+| [BERT dApp](https://bertdao.vercel.app) | Reference interface for V2, V3 Communities, V4 sponsored work and Arc Testnet Demo PoP. |
 | [BERT Console](https://bertdao-console.vercel.app) | V0.1.0 Beta read-only monitoring and GraphQL exploration; see the [console guide](https://bertdao-docs.vercel.app/#bert-console). |
 | [Console source](https://github.com/Tenyokj/bert-console-arc) | Standalone Next.js console repository and contributor guide. |
 | [Core contracts](https://github.com/Tenyokj/bert-core-arc) | Solidity contracts, deployment scripts and canonical deployment manifest. |
@@ -95,6 +130,7 @@ deployment registry, and mainnet readiness conditions.
 | [Backend](https://github.com/Tenyokj/bert-backend-arc) | Verification and testnet backend service. |
 | [V2 subgraph](https://thegraph.com/studio/subgraph/bert-arc-testnet/) | Indexed V2 protocol history. |
 | [V3.2 subgraph](https://thegraph.com/studio/subgraph/bert-v-3-1-arc-testnet/) | Indexed V3.1 and V3.2 Factories, Hubs, runtime modules and Treasury history. |
+| [V4 subgraph](https://api.studio.thegraph.com/query/1742046/bert-v-4-arc-testnet/v4.0.0) | Separate sponsored-request events; observed coverage, not universal totals. |
 | [Telegram](https://t.me/bertdao) | Official BERT community channel. |
 | [YouTube](https://www.youtube.com/@bertdaoARC) | Official BERT video channel. |
 
@@ -109,7 +145,7 @@ Open:
 
 - `http://localhost:4040`
 
-Run the release-documentation checks with `node --test scripts/release-docs.test.mjs`.
+Run all documentation checks with `node --test scripts/*.test.mjs`.
 These validate routes, release boundaries and selected terms, not deployed state.
 
 ## What is inside
@@ -126,9 +162,11 @@ These validate routes, release boundaries and selected terms, not deployed state
 
 ## Documentation navigation
 
-The site is organized for protocol developers, not as a marketing guide:
+The site combines task-oriented handbook pages and deeper developer references:
 
 - **Build with BERT**: architecture, client setup and integration conventions.
+- **V4 sponsored work**: Organizer/Jury/Community flows, immutable evidence and
+  delivery, independent snapshots, commission, deployed roots and acceptance scope.
 - **BERT V2.3 / Contract reference**: conditional pledge flow, viable funding
   targets, immutable plans, backer milestones, refunds and lazy voter
   progression.
