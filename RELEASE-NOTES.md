@@ -1,4 +1,17 @@
-# BERT Documentation - Handbook & Navigation Redesign
+# BERT Documentation - V4 Arc Testnet Reference
+
+12 December 2026: 201 routes, including ten V4 task guides, 91 contract source
+references and 31 pinned Core guides at `14e91be`. V4 covers Organizer/Jury/
+Community selection, full Membership snapshots, immutable milestones, evidence,
+credits, refunds, revenue and trust limits. V2/V3 bookmarks and the existing design
+remain available. Whitepaper HTML/PDF revision is 1.5.0.
+
+Verification: 14 documentation tests; all 201 routes and 320px overflow checks,
+themes/search/copy/navigation/PDF browser smoke; V4 PDF pages visually reviewed.
+Public Organizer and local native-fork Jury/Community acceptance are kept separate.
+This publication does not add arbitration, audit clearance or mainnet support.
+
+## Historical Handbook & Navigation Redesign
 
 Tag: `docs-handbook-2026-11-27`
 

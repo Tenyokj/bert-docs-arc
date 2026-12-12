@@ -126,6 +126,14 @@
         .page { min-height: 0; padding: 0; }
         .footer { position: static; margin-top: 4mm; break-before: avoid-page; }
         .revenue-candidate h2 { margin-top: 6mm; }
+        .v4-chapter { font-size: 9.4pt; line-height: 1.45; }
+        .v4-chapter h1 { font-size: 24pt; }
+        .v4-chapter h2 { margin-top: 5mm; font-size: 15pt; }
+        .v4-chapter p { margin-bottom: 3mm; }
+        .v4-chapter .lead { font-size: 11pt; }
+        .v4-chapter table { font-size: 8.3pt; margin-block: 3mm; }
+        .v4-chapter td, .v4-chapter th { padding-block: 1.8mm; }
+        .v4-chapter .callout { margin-block: 3mm; padding-block: 3mm; }
         a { color: inherit; border-bottom: 0; }
       }
     </style>
@@ -134,13 +142,13 @@
     <section class="cover">
       <div class="cover-content">
         <div class="brand"><img src="../assets/bert-logo.png" alt="BERT logo" /> BERTDAO Protocol</div>
-        <p class="cover-kicker">Technical whitepaper / Revision 1.4.2</p>
+        <p class="cover-kicker">Technical whitepaper / Revision 1.5.0</p>
         <h1>Transparent capital coordination for <span>communities and grants.</span></h1>
         <p class="subtitle">A stablecoin-native protocol for stake-backed proposals, auditable decision-making, controlled treasury flows, and milestone-based release.</p>
         <div class="cover-meta">
-          <div><strong>Source revision</strong>27 November 2026 / V2.4 revenue policy active</div>
+          <div><strong>Source revision</strong>12 December 2026 / V4 Arc Testnet release</div>
           <div><strong>Current environment</strong>Arc Testnet / active development</div>
-          <div><strong>Protocol scope</strong>BERT V2 Global Funding Layer and BERT V3 Community Layer</div>
+          <div><strong>Protocol scope</strong>V2 Global Funding, V3 Communities and V4 Sponsored Requests</div>
           <div><strong>Canonical source</strong>github.com/Tenyokj/bert-core-arc</div>
         </div>
       </div>
@@ -151,7 +159,7 @@
       <h1>Read this before evaluating BERT.</h1>
       <div class="callout warning">
         <strong>Development-stage disclosure.</strong>
-        Revision 1.4.2 records installed V2.4 treasury contracts on Arc Testnet alongside unchanged V3.2.1. The 2000-bps revenue policy was activated 27 November 2026, 10:03:38 UTC, block 74359134. The public revenue pilot remains pending. Testnet assets have no monetary value. This is not an offer, promise of returns, security audit or mainnet announcement.
+        Revision 1.5.0 adds V4 Sponsored Requests, its deployed Arc Testnet infrastructure, isolated indexer and main client, alongside V2.4 and unchanged V3.2.1. The V2.4 2000-bps revenue policy was activated 27 November 2026, 10:03:38 UTC, block 74359134; its separate public revenue pilot remains pending. V4 Organizer settlement is public; Jury/Community acceptance used a local native Arc fork. Testnet assets have no monetary value. This is not an offer, promise of returns, security audit or mainnet announcement.
       </div>
       <div class="callout risk">
         <strong>Identity disclosure.</strong>
@@ -160,7 +168,7 @@
       <div class="callout warning"><strong>Source versus deployment, 25 October 2026.</strong> Original Arc V3.1 Communities retain their original immutable Managers, including automatic tranche transfers and the documented execution-recipient review gap. V3.2.1 is deployed on Arc Testnet with Manager 2.0.1. It retains execution-recipient review exclusion and fresh Admin quorum for every 20/40/40 payment, and fixes correction-deadline liveness. New Communities use the V3.2.1 Factory; historical V3.2.0 Managers retain the earlier correction defect and original immutable Communities are not upgraded. The appendix identifies current infrastructure and historical release anchors.</div>
       <h2>Abstract</h2>
       <p class="abstract">BERTDAO Protocol is programmable, stablecoin-native infrastructure for coordinating proposals and capital. BERT V2.3 operates a global grant flow: target-backed proposal intake, immutable milestone plans, round-based refundable USDC pledges, viable-winner selection after a snapshotted fee, progressive reserve accounting, and winning-backer-governed milestone releases. BERT V3 is an isolated Community Layer: each Community has its own immutable governance Hub and USDC Treasury, local membership, validator review, binary and slate voting, and quorum-protected administrative actions. Defined V3 protocol inflows route into the existing V2 global reserve without merging Community execution balances or governance state.</p>
-      <p>The protocol is deliberately modular. Proposal metadata, vote lifecycle, token accounting, grant payout state, role authority, reputation, and progression each have a defined onchain owner. This reduces ambiguity for integrators and auditors: the interface is not the source of truth, and an offchain index does not replace a contract read when finality matters.</p>
+      <p>V4 Sponsored Requests adds sponsor-defined briefs, competing executor applications and prefunded immutable milestone escrows. The Organizer, a fixed Jury or eligible snapshot Community Members choose the executor and review stages. It enforces custody and deadlines, not objective work quality; there is no built-in arbitration. The protocol is modular: the interface is not the source of truth, and an offchain index does not replace a contract read when finality matters.</p>
       <h2>Contents</h2>
       <nav class="toc">
         <a href="#problem"><span>01</span>Problem and thesis</a>
@@ -169,6 +177,9 @@
         <a href="#v2"><span>04</span>BERT V2: global funding layer</a>
         <a href="#v2-4-candidate"><span>04a</span>V2.4 treasury rollout - revenue active</a>
         <a href="#v3"><span>05</span>BERT V3: Community Layer</a>
+        <a href="#v4"><span>05a</span>V4 sponsored work and delivery</a>
+        <a href="#v4-community"><span>05b</span>V4 historical electorate</a>
+        <a href="#v4-release"><span>05c</span>V4 deployment and acceptance</a>
         <a href="#identity"><span>06</span>Human-verification boundary</a>
         <a href="#security"><span>07</span>Security, trust, and operations</a>
         <a href="#data"><span>08</span>Data, indexing, and interfaces</a>
@@ -176,7 +187,7 @@
         <a href="#mainnet"><span>10</span>Mainnet readiness conditions</a>
         <a href="#appendix"><span>11</span>Appendix: addresses and glossary</a>
       </nav>
-      <div class="footer"><span>BERTDAO Protocol Whitepaper</span><span>Revision 1.4.2 / 27 November 2026</span></div>
+      <div class="footer"><span>BERTDAO Protocol Whitepaper</span><span>Revision 1.5.0 / 12 December 2026</span></div>
     </section>
 
     <section class="page page-break" id="problem">
@@ -485,6 +496,69 @@
       <p>Changing the frontend or Factory default cannot repair an existing Community's immutable Manager. Use a new Community created through the V3.2.1 Factory for corrected pilots. Historical V3.2.0 Managers remain affected; memberships, votes and funds are not migrated automatically.</p>
       <p class="small">Evidence: <a href="https://github.com/Tenyokj/bert-core-arc/blob/arc-usdc-migration/docs/V3.2.1-ARC-TESTNET-RELEASE.md">V3.2.1 release record</a>. Internal regression tests and local browser E2E are not an independent audit or proof of a completed new public Community pilot.</p>
       <div class="footer"><span>BERTDAO Protocol Whitepaper</span><span>05 / V3.2.1 correction hotfix</span></div>
+    </section>
+
+    <section class="page page-break v4-chapter" id="v4">
+      <p class="eyebrow">Sponsored Requests / V4</p>
+      <h1>A brief, competing solutions and staged payment.</h1>
+      <p class="lead">V4 commissions specified work rather than asking global backers to discover an idea. Its money remains in an isolated request and delivery escrow, not a shared Community or global Treasury.</p>
+      <ol>
+        <li><strong>Define and fund.</strong> The organizer fixes a readable brief commitment, gross budget, intake and selection deadlines, review/correction windows and decision mode. Creating a request is not funding it; an exact approval and funding transaction are separate.</li>
+        <li><strong>Apply.</strong> An executor proposes an approach, delivery agreement and 1-8 ordered milestone requirements, positive gross amounts and delivery windows. The total cannot exceed the budget. Applying uses gas but has no protocol application fee. One wallet has one application slot, including after withdrawal.</li>
+        <li><strong>Select.</strong> After intake closes, the configured authority chooses a candidate or rejects all. Awarding funds an immutable escrow for the selected agreement; selection does not pay the executor. The executor must explicitly accept or decline. Acceptance starts the first delivery deadline immediately.</li>
+        <li><strong>Deliver and review.</strong> The executor commits readable evidence. Review, one correction, review grace and expiry have exact windows. A corrected proof needs fresh decisions; a stale decision cannot accept a newer proof. Starting the next milestone is a separate action.</li>
+        <li><strong>Settle.</strong> Accepted gross creates irrevocable executor and fee credits. Fixed-beneficiary withdrawals, unapproved-budget refunds and fee forwarding are separate transactions. A relayer may trigger a fixed-payee payout without becoming its recipient.</li>
+      </ol>
+      <h2>Three decision policies</h2>
+      <table><thead><tr><th>Mode</th><th>Selection and review</th><th>Trust boundary</th></tr></thead><tbody>
+        <tr><td>Organizer</td><td>The original sponsor selects and reviews directly.</td><td>The sponsor can refuse subjectively good work.</td></tr>
+        <tr><td>Jury</td><td>Strict majority of the fixed full independent roster.</td><td>Jurors can collude or fail to vote; absent votes are not approval.</td></tr>
+        <tr><td>Community</td><td>One eligible historical Member address, one vote; strict full-electorate majority and at least three approving addresses.</td><td>Snapshot and conflict rules do not prove one human per wallet.</td></tr>
+      </tbody></table>
+      <div class="callout risk"><strong>No built-in arbitration.</strong> Timeouts bound lockup, not subjective fairness. Silence never approves a stage. Unaccepted work can remain unpaid on rejection or expiry; earlier accepted credits survive. Immutable orders have no global emergency pause, and a Community pause does not stop V4 wall-clock deadlines.</div>
+      <div class="footer"><span>BERTDAO Protocol Whitepaper</span><span>V4 / Sponsored delivery</span></div>
+    </section>
+
+    <section class="page page-break v4-chapter" id="v4-community">
+      <p class="eyebrow">V4 / Community policy and economics</p>
+      <h1>Historical membership, explicit conflicts.</h1>
+      <p>V4 Community policy uses a full historical Member snapshot fixed before applications, not V3's winning-supporter snapshot. A separate snapshot-capable Factory and authenticated Hub origin create new eligible Communities. Existing immutable Community membership histories cannot be reconstructed, imported or silently upgraded.</p>
+      <h2>Consent is not Treasury spending permission</h2>
+      <p>Current Community Admin quorum must consent to the exact terms and historical cutoff. The organizer funds the budget. Connecting a Community does not authorize spending its Treasury or the global FundingPool reserve. A visually identical Hub deployed outside the pinned origin is not authenticated by that resemblance.</p>
+      <h2>Full-cohort denominator</h2>
+      <p>The sponsor, fixed fee beneficiaries and all applicants are excluded from both voting and the denominator for the entire order. Losing or withdrawn applicants do not regain eligibility. Bounded complete applicant processing and electorate sealing precede selection. A late Member cannot join an already fixed electorate.</p>
+      <p>Selection and each proof decision require strictly more than half of all eligible addresses, plus at least three approvals. Four of seven is enough; three of seven is not. Nonparticipation therefore affects liveness. If the threshold is not reached, the applicable timeout follows the fixed refund path without automatic executor payment or fee. Related wallets remain an acknowledged limit.</p>
+      <h2>Fee earned only by accepted work</h2>
+      <p>The deployed V4 testnet commission is <strong>300 bps, or 3% of accepted milestone gross</strong>, withheld rather than charged above the agreed budget. All that earned fee is routed through SponsoredFeeRouter to the existing ProtocolRevenueTreasury. Applications and refunds have no protocol fee; direct donations do not become recorded V4 earned revenue.</p>
+      <table><thead><tr><th>Example</th><th>Executor credit</th><th>Earned fee</th></tr></thead><tbody>
+        <tr><td>100 test USDC accepted gross</td><td>97 test USDC</td><td>3 test USDC to Treasury</td></tr>
+        <tr><td>Unaccepted or refunded budget</td><td>No new credit</td><td>No acceptance fee</td></tr>
+      </tbody></table>
+      <p>Raw-unit cumulative accounting handles six-decimal rounding. This is distinct from V2.4's 20% share of eligible earned round fees. Neither rule grants withdrawal rights over Pool custody. The immutable Treasury payee receives 100% of its Treasury receipts; no investor equity, deposit yield or APY is created.</p>
+      <div class="footer"><span>BERTDAO Protocol Whitepaper</span><span>V4 / Electorate and revenue</span></div>
+    </section>
+
+    <section class="page page-break v4-chapter" id="v4-release">
+      <p class="eyebrow">V4 / Published Arc Testnet scope</p>
+      <h1>Deployed, with explicit acceptance limits.</h1>
+      <p>On 12 December 2026 the owner approved main-site V4 actions on chain 5042002. Frontend PR63 is merged and its production deployment is Ready at bertdao.vercel.app. Installed runtime, canonical creation, Factory/ProxyAdmin-owner and wallet-chain checks remain mandatory. Environment addresses alone cannot authorize spending. V2/V3 settings and the wallet connector are unchanged.</p>
+      <table><thead><tr><th>Public component</th><th>Address</th></tr></thead><tbody>
+        <tr><td>Revenue request registry</td><td class="address">0xB8Fe319064978bf88C008AeAEEE28d00D7271102</td></tr>
+        <tr><td>Community request registry</td><td class="address">0x745D4f2Bda8eC4d4348b5d9b7278088Ff98D9c9B</td></tr>
+        <tr><td>Fee router</td><td class="address">0x89091ca33e5518dBC894a9A6AA87c6753379Fa32</td></tr>
+        <tr><td>New snapshot Factory</td><td class="address">0x5bc6651CBa454EC5511e7b6ba16c55e562b37E20</td></tr>
+        <tr><td>Existing RevenueTreasury</td><td class="address">0xeCF9D2fD1914D1aFa124498931fdAA976D4e143b</td></tr>
+      </tbody></table>
+      <p>The isolated Graph is <code>bert-v-4-arc-testnet/v4.0.0</code>. Console provides read-only indexed history and RPC reconciliation. Observed events are not universal cross-deployment totals. Completion means accepted milestones, not necessarily withdrawn credits. Commitment hashes do not retrieve missing readable agreement or proof documents; participants must preserve them.</p>
+      <h2>What was actually exercised</h2>
+      <ul>
+        <li><strong>Public Organizer order 1:</strong> fully settled 1 test USDC as 0.776 executor, 0.024 Treasury and 0.20 sponsor refund, with zero residual order custody/credits and reconciled Graph/Console.</li>
+        <li><strong>Local native Arc fork:</strong> 127 successful transactions and 39 checks for Jury and Community corrections, payouts, fees, savings and no-quorum full refunds. These are not public Jury/Community receipts or new MetaMask/browser pilots.</li>
+        <li><strong>Main client:</strong> 324 tests, production build/TypeScript and targeted lint passed. Desktop/mobile landing checks and a public guest smoke passed; they do not prove every wallet or browser flow.</li>
+      </ul>
+      <div class="callout warning"><strong>Not a clean-audit claim.</strong> The dated Slither run retained 33 High, 23 Medium, 100 Low and 113 Informational results; High matched a reviewed gate, not a universal false-positive declaration. Dependency exceptions are restricted to reviewed Arc Testnet use. Source publication includes 14 full and two partial compiler matches. No independent audit, arbitration, real-funds use or mainnet approval is implied.</div>
+      <p class="small">Authoritative addresses, creation hashes and evidence: <a href="https://github.com/Tenyokj/bert-core-arc/blob/arc-usdc-migration/docs/V4-ARC-TESTNET-RELEASE.md">Core V4 release record</a>. Historical test counts retain their original dates; this paper does not claim another contract audit run.</p>
+      <div class="footer"><span>BERTDAO Protocol Whitepaper</span><span>V4 / Release and verification</span></div>
     </section>
 
     <section class="page page-break" id="identity">
