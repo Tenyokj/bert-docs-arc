@@ -20,7 +20,7 @@ test("V4 has ten substantial guides and all fifteen pinned source guides", () =>
     assert(pages.has(guide.slug), guide.slug);
     assert(!pages.get(guide.slug).content.includes("Source snapshot refresh pending"));
   }
-  assert.equal(snapshot.revision, "14e91bed3108de8c66aed19fc702d0b8a8950657");
+  assert.equal(snapshot.revision, "bea29a6961af4f6620acaf5eb7fe2f847403c086");
   assert.equal(snapshot.capturedOn, "2026-12-12");
 });
 

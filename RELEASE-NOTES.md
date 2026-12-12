@@ -83,3 +83,11 @@ Public site: https://bertdao-docs.vercel.app
 
 The GitHub release identifies source; Vercel deployment status is verified
 separately. See `DOCS-REDESIGN.md` for the implementation/acceptance record.
+# Content currency correction - 12 December 2026
+
+Console references now match the published 0.2.0-beta.0 release and its three
+sources / 37 collections. The Core reference snapshot advances to `bea29a6`,
+including the current architecture and publication boundaries. Whitepaper 1.5.1
+corrects the introductory scope, three-layer diagram and deployment appendix;
+no contract, economics, acceptance or mainnet policy changes are introduced.
+

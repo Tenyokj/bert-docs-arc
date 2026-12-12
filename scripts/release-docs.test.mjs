@@ -6,6 +6,17 @@ import { docs } from "../assets/docs-data.js";
 const paper = readFileSync(new URL("../whitepaper/BERTDAO-Protocol-Whitepaper.html", import.meta.url), "utf8");
 const candidates = docs.filter((doc) => doc.legacySection === "BERT V2.4 / Arc Testnet rollout");
 
+test("current Console guide matches its published three-source release", () => {
+  const guide = docs.find((doc) => doc.slug === "bert-console");
+  assert.match(guide.content, /0.2.0 Beta.0/);
+  assert.match(guide.content, /37 indexed collections/);
+  assert.match(guide.content, /V4_GRAPH=/);
+  for (const slug of ["bert-console", "what-is-bert", "start-here"]) {
+    const doc = docs.find((entry) => entry.slug === slug);
+    if (doc) assert.doesNotMatch(doc.content, /V0.1.0 Beta|0.1.0 Beta \+ V4/);
+  }
+});
+
 test("documentation retains unique routes and three rollout pages with receipt-backed activation", () => {
   assert.equal(new Set(docs.map((doc) => doc.slug)).size, docs.length);
   assert.equal(candidates.length, 3);
@@ -34,7 +45,9 @@ test("approved testnet fee/recipient terms and recovery limits remain distinct f
   assert(text.includes("readyToBroadcast: false"));
 });
 test("one whitepaper distinguishes installed contracts, activated policy and pending public pilot", () => {
-  assert(paper.includes("Revision 1.5.0"));
+  assert(paper.includes("Revision 1.5.1"));
+  assert(paper.includes("Three layers, explicit capital boundaries."));
+  assert(!paper.includes("Two connected layers"));
   for (const id of ["v4", "v4-community", "v4-release"]) assert(paper.includes(`id="${id}"`));
   assert(paper.includes("127 successful transactions and 39 checks"));
   assert(paper.includes("not public Jury/Community receipts"));

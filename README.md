@@ -82,8 +82,9 @@ Treasury. This is distinct from V2.4's **20% share of eligible earned fees**.
 V4 orders have no arbitration, global pause or emergency sweep. Community
 association does not authorize spending CommunityTreasury or membership funds.
 
-Core evidence is merged; the source snapshot pins
-`14e91bed3108de8c66aed19fc702d0b8a8950657` (12 December). See Core
+Core release evidence is merged. The refreshed source-reference snapshot pins
+`bea29a6961af4f6620acaf5eb7fe2f847403c086` (12 December content correction).
+The contract release tag remains `14e91be`; documentation edits do not move it. See Core
 [`V4-ARC-TESTNET-RELEASE.md`](https://github.com/Tenyokj/bert-core-arc/blob/14e91bed3108de8c66aed19fc702d0b8a8950657/docs/V4-ARC-TESTNET-RELEASE.md)
 and [`deployments/arc-testnet-v4.json`](https://github.com/Tenyokj/bert-core-arc/blob/14e91bed3108de8c66aed19fc702d0b8a8950657/deployments/arc-testnet-v4.json).
 Docs deployment and the [V4 GitHub release](https://github.com/Tenyokj/bert-core-arc/releases/tag/v4.0.0)
@@ -114,7 +115,7 @@ launch criteria will be documented only after they are finalized.
 
 The technical BERTDAO Protocol Whitepaper is available in the
 [`whitepaper/`](./whitepaper/) directory as an editable HTML source and a
-distribution PDF, revision **1.5.0**. It covers V2 Global Funding, V3 Communities,
+distribution PDF, revision **1.5.1**. It covers V2 Global Funding, V3 Communities,
 V4 sponsored work, the Arc Testnet boundary, security assumptions, public
 deployment registry, and mainnet readiness conditions.
 
@@ -123,7 +124,7 @@ deployment registry, and mainnet readiness conditions.
 | Resource | Purpose |
 | --- | --- |
 | [BERT dApp](https://bertdao.vercel.app) | Reference interface for V2, V3 Communities, V4 sponsored work and Arc Testnet Demo PoP. |
-| [BERT Console](https://bertdao-console.vercel.app) | V0.1.0 Beta read-only monitoring and GraphQL exploration; see the [console guide](https://bertdao-docs.vercel.app/#bert-console). |
+| [BERT Console](https://bertdao-console.vercel.app) | 0.2.0 Beta.0 read-only monitoring and GraphQL exploration; see the [console guide](https://bertdao-docs.vercel.app/#bert-console). |
 | [Console source](https://github.com/Tenyokj/bert-console-arc) | Standalone Next.js console repository and contributor guide. |
 | [Core contracts](https://github.com/Tenyokj/bert-core-arc) | Solidity contracts, deployment scripts and canonical deployment manifest. |
 | [Frontend](https://github.com/Tenyokj/bert-front-arc) | Next.js dApp implementation. |

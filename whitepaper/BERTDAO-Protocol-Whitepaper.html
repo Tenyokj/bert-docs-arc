@@ -142,7 +142,7 @@
     <section class="cover">
       <div class="cover-content">
         <div class="brand"><img src="../assets/bert-logo.png" alt="BERT logo" /> BERTDAO Protocol</div>
-        <p class="cover-kicker">Technical whitepaper / Revision 1.5.0</p>
+        <p class="cover-kicker">Technical whitepaper / Revision 1.5.1</p>
         <h1>Transparent capital coordination for <span>communities and grants.</span></h1>
         <p class="subtitle">A stablecoin-native protocol for stake-backed proposals, auditable decision-making, controlled treasury flows, and milestone-based release.</p>
         <div class="cover-meta">
@@ -159,7 +159,7 @@
       <h1>Read this before evaluating BERT.</h1>
       <div class="callout warning">
         <strong>Development-stage disclosure.</strong>
-        Revision 1.5.0 adds V4 Sponsored Requests, its deployed Arc Testnet infrastructure, isolated indexer and main client, alongside V2.4 and unchanged V3.2.1. The V2.4 2000-bps revenue policy was activated 27 November 2026, 10:03:38 UTC, block 74359134; its separate public revenue pilot remains pending. V4 Organizer settlement is public; Jury/Community acceptance used a local native Arc fork. Testnet assets have no monetary value. This is not an offer, promise of returns, security audit or mainnet announcement.
+        Revision 1.5.1 includes V4 Sponsored Requests and corrects the introductory three-layer overview. Deployed Arc Testnet infrastructure, its isolated indexer and main client sit alongside V2.4 and unchanged V3.2.1. The V2.4 2000-bps revenue policy was activated 27 November 2026, 10:03:38 UTC, block 74359134; its separate public revenue pilot remains pending. V4 Organizer settlement is public; Jury/Community acceptance used a local native Arc fork. Testnet assets have no monetary value. This is not an offer, promise of returns, security audit or mainnet announcement.
       </div>
       <div class="callout risk">
         <strong>Identity disclosure.</strong>
@@ -187,7 +187,7 @@
         <a href="#mainnet"><span>10</span>Mainnet readiness conditions</a>
         <a href="#appendix"><span>11</span>Appendix: addresses and glossary</a>
       </nav>
-      <div class="footer"><span>BERTDAO Protocol Whitepaper</span><span>Revision 1.5.0 / 12 December 2026</span></div>
+      <div class="footer"><span>BERTDAO Protocol Whitepaper</span><span>Revision 1.5.1 / 12 December 2026</span></div>
     </section>
 
     <section class="page page-break" id="problem">
@@ -226,7 +226,7 @@
       <div class="layer"><h3>Local autonomy without silent pooling</h3><p>A V3 Community has isolated state and custody. Its paired Treasury can only make defined protocol-reserve transfers through the authenticated V2 reserve route; a Community's membership stake and execution balance are not global reserve capital.</p></div>
       <div class="layer"><h3>Human trust remains a boundary</h3><p>Contracts can enforce configured thresholds and lifecycle rules, but backer diligence, Community validator quality, admin behavior, configuration choices, and future identity-provider operation remain social and operational trust assumptions.</p></div>
       <h2>Scope of this paper</h2>
-      <p>This paper documents the public BERT V2 and V3 architecture as implemented in the core repository and Arc Testnet deployment manifest. It intentionally does not define token economics, a tradable token, speculative yield, NFT rewards, airdrops, legal compliance policy, or a final mainnet timetable.</p>
+      <p>This paper documents V2.4 global funding, V3.2.1 Communities and V4 sponsored work as implemented in Core and the Arc Testnet manifests. V4 organizer, executor and review-authority roles are described in section 05a; the table below covers V2/V3. No tradable token, speculative yield, NFT rewards, airdrops, legal compliance policy or final mainnet timetable is defined.</p>
       <h2>System actors</h2>
       <table>
         <thead><tr><th>Actor</th><th>V2 participation</th><th>V3 participation</th></tr></thead>
@@ -243,8 +243,8 @@
 
     <section class="page page-break" id="architecture">
       <p class="eyebrow">03 / System architecture</p>
-      <h1>Two connected layers, clear execution boundaries.</h1>
-      <p class="lead">BERT V2 and V3 are complementary. V2 is the global funding and grant layer. V3 is the factory-created Community Layer. The connection is intentionally narrow: authenticated V3 Community Treasuries can route defined protocol inflows to the V2 reserve.</p>
+      <h1>Three layers, explicit capital boundaries.</h1>
+      <p class="lead">V2.4 coordinates global grants. V3.2.1 provides local Community governance. V4 commissions defined work through prefunded requests and isolated milestone escrows. Sharing an interface does not pool their money or permissions.</p>
       <div class="diagram">
         <div class="diagram-title">Protocol topology</div>
         <div class="flow">
@@ -255,16 +255,16 @@
         </div>
       </div>
       <div class="diagram">
-        <div class="diagram-title">V2 and V3 value boundary</div>
-        <div class="split-flow">
-          <div class="flow-item">V3 CommunityHub<br />local roles, validation, voting, quorum</div>
-          <div class="center">&#8646;</div>
-          <div class="flow-item">V3 CommunityTreasury<br />local custody, refunds, rewards, execution</div>
+        <div class="diagram-title">Three independent execution domains</div>
+        <div class="flow">
+          <div class="flow-item">V2.4<br />ideas, funding rounds<br />global Pool and grants</div>
+          <div class="flow-item">V3.2.1<br />local Members and votes<br />Community Treasury</div>
+          <div class="flow-item">V4<br />briefs and applications<br />isolated delivery escrow</div>
         </div>
-        <div class="flow" style="margin-top: 3mm;"><div class="flow-item">Only defined protocol-reserve inflows from an active Treasury route to <code>FundingPoolUpgradeable.receiveCommunityReserve</code>. V2 does not custody arbitrary local Community balances.</div></div>
+        <p class="small" style="margin: 3mm 0 0;">V3 routes only defined authenticated inflows to the V2 reserve. V4 routes accepted-stage fees to RevenueTreasury, not to the Community Treasury. Community association is not permission to spend its funds.</p>
       </div>
       <h2>Contract deployment model</h2>
-      <p>V2 core modules are upgradeable and interdependent. Their safety depends on storage compatibility, dependency wiring, role assignment, and controlled administration. V3 takes a different isolation approach: the shared <code>CommunityFactory</code> is upgradeable, while every deployed <code>CommunityHub</code> and <code>CommunityTreasury</code> is immutable for that Community. The Factory has no post-activation governance authority over a Community.</p>
+      <p>V2 modules are upgradeable: storage, wiring and administration matter. V3 Factories are upgradeable; individual Hubs and Treasuries are immutable, with no post-activation Factory governance over them. V4 orders, policies and escrows are immutable. Its new snapshot Factory does not retrofit old Communities. ProtocolRevenueTreasury also fixes its payees and shares at deployment.</p>
       <h2>Source of truth and indexers</h2>
       <p>Contract storage and successful chain execution are authoritative. The Graph provides convenient event-derived discovery and UI views, but users and integrators should fall back to contract reads for security-sensitive state, especially role status, paused state, claimability, balances, and settlement status. The public Arc RPC may prune historical logs; subgraphs reduce that read-path fragility for historical discovery but do not alter execution truth.</p>
       <h2>USDC denomination</h2>
@@ -661,7 +661,7 @@
     <section class="page page-break" id="testnet">
       <p class="eyebrow">09 / Arc Testnet</p>
       <h1>Public deployment registry and current boundary.</h1>
-      <p class="lead">The following addresses identify the current Arc Testnet deployment as of 25 October 2026: V2.3 and the new V3.2.1 Community Layer. They are not mainnet addresses. Original V3.1 Communities remain bound to Factory <code>0xe16Cd61a21feA97393e6eEE3A7F7A26828021dD0</code>; V3.0 is separate historical infrastructure. Never pair the new Hub artifact with an old Factory.</p>
+      <p class="lead">This appendix retains the V2 proxy and V3.2.1 infrastructure registry. V2.4 updates the Pool implementation behind its existing proxy; its Treasury is listed in section 04. V4's separate roots and snapshot Factory are listed in section 05c. These are Arc Testnet addresses, not mainnet addresses. Original V3.1 Communities retain their original Factory and immutable modules.</p>
       <h2>Network</h2>
       <table>
         <tbody>
